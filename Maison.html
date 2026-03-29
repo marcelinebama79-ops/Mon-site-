@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Immobilier au Burkina Faso</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    nav {
+      background: #2c3e50;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #3498db;
+      color: white;
+    }
+
+    /* RECHERCHE */
+    .search-box {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .search-box input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .location {
+      color: gray;
+      font-size: 14px;
+    }
+
+    .btn-whatsapp {
+      display: block;
+      background: #25D366;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+    }
+
+    .form-container {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#">Accueil</a>
+  <a href="#">Locations</a>
+  <a href="#">Ventes</a>
+  <a href="#">Contact</a>
+</nav>
+
+<header>
+  <h1>Bienvenue sur notre site immobilier</h1>
+  <p>Trouvez votre maison idéale</p>
+</header>
+
+<!-- RECHERCHE -->
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Rechercher (ville, maison...)">
+</div>
+
+<!-- MAISONS -->
+<div class="container" id="cards">
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994">
+    <div class="card-content">
+      <h3>Maison moderne</h3>
+      <p class="location">📍 Ouagadougou</p>
+      <p>3 chambres - 150 000 FCFA/mois</p>
+      <a href="https://wa.me/22663788135?text=Bonjour%20je%20suis%20interessé%20par%20la%20Maison%20moderne%20à%20Ouagadougou"
+         class="btn-whatsapp" target="_blank">
+         WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae">
+    <div class="card-content">
+      <h3>Appartement</h3>
+      <p class="location">📍 Bobo-Dioulasso</p>
+      <p>2 chambres - 80 000 FCFA/mois</p>
+      <a href="https://wa.me/22663788135?text=Bonjour%20je%20suis%20interessé%20par%20l'appartement%20à%20Bobo-Dioulasso"
+         class="btn-whatsapp" target="_blank">
+         WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471">
+    <div class="card-content">
+      <h3>Terrain</h3>
+      <p class="location">📍 Koudougou</p>
+      <p>500m² - 5 000 000 FCFA</p>
+      <a href="https://wa.me/22663788135?text=Bonjour%20je%20suis%20interessé%20par%20le%20terrain%20à%20Koudougou"
+         class="btn-whatsapp" target="_blank">
+         WhatsApp
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FORMULAIRE -->
+<div class="form-container">
+  <h2>Contactez-nous</h2>
+  <input type="text" placeholder="Nom">
+  <input type="email" placeholder="Email">
+  <textarea placeholder="Votre message"></textarea>
+  <button>Envoyer</button>
+</div>
+
+<!-- SCRIPT RECHERCHE -->
+<script>
+  const input = document.getElementById("searchInput");
+  const cards = document.querySelectorAll(".card");
+
+  input.addEventListener("keyup", function() {
+    let filter = input.value.toLowerCase();
+
+    cards.forEach(card => {
+      let text = card.innerText.toLowerCase();
+      card.style.display = text.includes(filter) ? "block" : "none";
+    });
+  });
+</script>
+<!-- ADMIN -->
+<div style="background:white; margin:20px; padding:20px;">
+  <h2>Admin - Ajouter une maison</h2>
+
+  <input type="text" id="titre" placeholder="Titre">
+  <input type="text" id="ville" placeholder="Ville">
+  <input type="text" id="prix" placeholder="Prix">
+  <input type="text" id="image" placeholder="Lien image">
+  
+  <button onclick="ajouterMaison()">Ajouter</button>
+</div>
+
+<script>
+function ajouterMaison() {
+  let titre = document.getElementById("titre").value;
+  let ville = document.getElementById("ville").value;
+  let prix = document.getElementById("prix").value;
+  let image = document.getElementById("image").value;
+
+  let maison = {
+    titre, ville, prix, image
+  };
+
+  let data = JSON.parse(localStorage.getItem("maisons")) || [];
+  data.push(maison);
+
+  localStorage.setItem("maisons", JSON.stringify(data));
+
+  afficherMaisons();
+}
+
+function afficherMaisons() {
+  let data = JSON.parse(localStorage.getItem("maisons")) || [];
+  let container = document.getElementById("cards");
+
+  data.forEach(m => {
+    container.innerHTML += `
+      <div class="card">
+        <img src="${m.image}">
+        <div class="card-content">
+          <h3>${m.titre}</h3>
+          <p>📍 ${m.ville}</p>
+          <p>${m.prix}</p>
+        </div>
+      </div>
+    `;
+  });
+}
+
+afficherMaisons();
+</script>
+</body>
+</html>
